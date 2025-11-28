@@ -1,0 +1,151 @@
+:root{
+  --bg: #fffaf2;
+  --card: #ffffff;
+  --text: #3a3a3a;
+  --muted: #6b6b6b;
+  --mint: #b8e2dc;
+  --peach: #ffd7c7;
+  --yellow: #fff2b3;
+  --blue: #cfe7ff;
+  --lilac: #e7d9ff;
+  --shadow: 0 8px 24px rgba(0,0,0,0.08);
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; }
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+  line-height: 1.75;
+}
+
+.site-header{
+  background: linear-gradient(180deg, #fff7e8 0%, var(--bg) 100%);
+  padding-bottom: 24px;
+}
+
+.nav{
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.logo{
+  font-family: "Patrick Hand", cursive;
+  font-size: 28px;
+  text-decoration: none;
+  color: #2b2b2b;
+}
+.nav-links{
+  list-style:none; display:flex; gap:18px; padding:0; margin:0;
+}
+.nav-links a{
+  color:#494949; text-decoration:none; padding:8px 12px; border-radius:12px;
+}
+.nav-links a:hover{
+  background:#fff; box-shadow: var(--shadow);
+}
+
+.hero{
+  max-width: 1080px; margin: 0 auto; padding: 24px 20px;
+}
+.hero-content{
+  background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 28px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.hero h1{ margin:0; font-family:"Patrick Hand", cursive; font-size: 44px; }
+.hero p{ margin:0; color: var(--muted); }
+.hero-actions{ display:flex; gap:12px; margin-top: 8px; }
+
+.btn{
+  background:#fff; border:2px solid #ffd7c7; color:#444;
+  padding:10px 16px; border-radius: 16px; cursor:pointer;
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+.btn.primary{ background:#ffd7c7; border-color:#ffc4ab; }
+.btn:hover{ transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.path{
+  max-width:1080px; margin: 12px auto; padding: 0 20px;
+}
+.path h2{ margin-bottom: 8px; }
+.path-steps{
+  list-style:none; display:grid; grid-template-columns: repeat(4, 1fr);
+  gap:10px; padding:0; margin:0;
+}
+.path-steps li{
+  background:#fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  padding:12px; color:#555; display:flex; align-items:center; gap:10px;
+}
+.path-steps li span{
+  background:#fff2b3; border-radius: 50%; width:28px; height:28px;
+  display:inline-flex; align-items:center; justify-content:center; font-weight:700;
+}
+
+.cards{
+  max-width:1080px; margin: 20px auto; padding: 0 20px;
+}
+.cards h2{ margin-bottom: 12px; }
+
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+.card:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+.card-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.card-head h3{ margin:0; font-size:20px; }
+.badge{
+  padding:6px 10px; border-radius: 999px; font-size: 13px;
+  border: 1px dashed #999;
+}
+.badge.mint{ background: var(--mint); }
+.badge.peach{ background: var(--peach); }
+.badge.yellow{ background: var(--yellow); }
+.badge.blue{ background: var(--blue); }
+.badge.lilac{ background: var(--lilac); }
+
+.code{
+  position:relative; margin-top: 8px;
+  background:#fbfbfb; border:1px solid #eee; border-radius: 14px;
+}
+.code pre{ margin:0; padding:12px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.code .copy{
+  position:absolute; right:8px; top:8px;
+  background:#fff; border:1px solid #ddd; border-radius: 10px; padding:6px 10px; cursor:pointer;
+}
+.notes{
+  margin:10px 0 0; padding-left: 18px;
+}
+.notes li{ margin-bottom:6px; color:#555; }
+
+.tips{
+  max-width:1080px; margin: 16px auto; padding: 0 20px;
+}
+.tips-list{
+  list-style: '🌟 '; padding-left: 24px;
+}
+.tips-list li{ margin-bottom:6px; }
+
+.faq{
+  max-width:1080px; margin: 16px auto; padding: 0 20px 24px;
+}
+.faq details{
+  background:#fff; border-radius: var(--radius); box-shadow: var(--shadow);
+  padding:10px 12px; margin-bottom:10px;
+}
+.faq summary{ cursor:pointer; font-weight:700; }
+.faq p{ margin:8px 0 0; color: var(--muted); }
+
+.site-footer{
+  text-align:center; color:#777; padding: 20px; margin-top: 8px;
+}

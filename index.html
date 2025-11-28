@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Git 可愛學習筆記</title>
+  <meta name="description" content="用溫暖可愛的方式學習 Git：add、commit、push、pull、revert、checkout、merge。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="#">Git Cozy 🌿</a>
+      <ul class="nav-links">
+        <li><a href="#intro">開始</a></li>
+        <li><a href="#commands">指令</a></li>
+        <li><a href="#tips">小貼士</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <section class="hero" id="intro">
+      <div class="hero-content">
+        <h1>用可愛的方式學 Git 💛</h1>
+        <p>把改動好好收進「背包」，寫下「旅記」，推到「雲端相簿」。每一步都溫柔清楚。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#commands">開始學習</a>
+          <button class="btn" id="downloadZipBtn">下載網頁語法</button>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="path">
+      <h2>學習路徑</h2>
+      <ol class="path-steps">
+        <li><span>1</span> 建立或取得專案（init / clone）</li>
+        <li><span>2</span> 追蹤檔案（add）</li>
+        <li><span>3</span> 記錄改動（commit）</li>
+        <li><span>4</span> 同步到遠端（push）</li>
+        <li><span>5</span> 取回最新（pull / fetch）</li>
+        <li><span>6</span> 切換旅線（checkout）</li>
+        <li><span>7</span> 合併故事（merge / revert）</li>
+      </ol>
+    </section>
+
+    <section class="cards" id="commands">
+      <h2>七個核心指令卡片</h2>
+
+      <!-- ADD -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git add 🧺</h3>
+          <span class="badge mint">追蹤變更</span>
+        </div>
+        <p>把改動過的檔案放進暫存區（就像把物品收進背包），為下一次 commit 做好準備。</p>
+        <div class="code">
+          <pre><code>git add .            # 加入所有變更
+git add src/app.js   # 加入指定檔案
+git add docs/*.md    # 加入符合樣式的檔案</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>暫存區:</strong> 介於工作目錄與歷史之間的緩衝。</li>
+          <li><strong>常見習慣:</strong> 先 add，再檢查狀態，然後 commit。</li>
+        </ul>
+      </article>
+
+      <!-- COMMIT -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git commit 📒</h3>
+          <span class="badge peach">保存快照</span>
+        </div>
+        <p>把暫存區變更寫成一則清楚的「旅記」，形成可回溯的版本快照。</p>
+        <div class="code">
+          <pre><code>git commit -m "feat: 新增登入頁面"
+git commit -m "fix: 修正表單驗證錯誤"
+git commit -am "quick: 追蹤並提交已追蹤檔案"</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>訊息規範:</strong> 可採用 Conventional Commits（feat, fix, docs...）。</li>
+          <li><strong>-a 選項:</strong> 只作用於已被追蹤的檔案。</li>
+        </ul>
+      </article>
+
+      <!-- PUSH -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git push 🚀</h3>
+          <span class="badge yellow">同步到遠端</span>
+        </div>
+        <p>把本地分支的提交推送到遠端倉庫，讓團隊看到你的成果。</p>
+        <div class="code">
+          <pre><code>git push origin main
+git push -u origin feature/login
+git push --force-with-lease</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>-u:</strong> 設定上游，之後可直接用 <code>git push</code>。</li>
+          <li><strong>安全強制:</strong> 優先使用 <code>--force-with-lease</code> 而非 <code>--force</code>。</li>
+        </ul>
+      </article>
+
+      <!-- PULL -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git pull ⤵️</h3>
+          <span class="badge blue">取回並合併</span>
+        </div>
+        <p>從遠端抓最新並與本地合併，等同於 fetch + merge 的快捷指令。</p>
+        <div class="code">
+          <pre><code>git pull
+git pull origin main
+git pull --rebase</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>一致歷史:</strong> 以 <code>--rebase</code> 保持線性歷史（需留意衝突處理）。</li>
+          <li><strong>替代流程:</strong> 先 <code>git fetch</code> 再選擇 <code>merge</code> 或 <code>rebase</code>。</li>
+        </ul>
+      </article>
+
+      <!-- REVERT -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git revert 🧼</h3>
+          <span class="badge lilac">乾淨回退</span>
+        </div>
+        <p>用新的提交來「反向」某次改動，適合公共分支，避免重寫歷史。</p>
+        <div class="code">
+          <pre><code>git revert <commit-hash>
+git revert HEAD~2..HEAD    # 反轉一段範圍
+git revert -m 1 <merge-commit></code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>公共分支:</strong> 盡量用 revert；避免使用 reset --hard。</li>
+          <li><strong>合併回退:</strong> 使用 <code>-m</code> 指定保留的父提交。</li>
+        </ul>
+      </article>
+
+      <!-- CHECKOUT -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git checkout 🗺️</h3>
+          <span class="badge mint">切換分支/檔案</span>
+        </div>
+        <p>切換分支或還原檔案到某版本。現代 Git 建議用 <code>git switch</code> / <code>git restore</code>。</p>
+        <div class="code">
+          <pre><code>git checkout -b feature/cart    # 建新分支並切換
+git checkout main               # 切換到 main
+git checkout -- src/app.js      # 還原檔案</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>替代指令:</strong> 分支用 <code>git switch</code>，檔案用 <code>git restore</code>。</li>
+          <li><strong>未提交警告:</strong> 切換前先 commit/stash 以免遺失改動。</li>
+        </ul>
+      </article>
+
+      <!-- MERGE -->
+      <article class="card">
+        <div class="card-head">
+          <h3>git merge 🤝</h3>
+          <span class="badge peach">合併分支</span>
+        </div>
+        <p>把某分支的改動合併到目前分支，可能產生衝突，需要人工解決。</p>
+        <div class="code">
+          <pre><code>git checkout main
+git merge feature/login
+git merge --no-ff</code></pre>
+          <button class="copy">複製</button>
+        </div>
+        <ul class="notes">
+          <li><strong>策略:</strong> <code>--no-ff</code> 保留合併節點，便於回溯。</li>
+          <li><strong>解衝突:</strong> 編輯衝突檔案 → add → commit 完成合併。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="tips" id="tips">
+      <h2>溫柔小貼士</h2>
+      <ul class="tips-list">
+        <li><strong>小步前進:</strong> 小而頻繁的 commit，訊息清晰可尋。</li>
+        <li><strong>分支命名:</strong> 以用途為名，如 <code>feature/...</code>、<code>fix/...</code>。</li>
+        <li><strong>安全同步:</strong> 推送前先拉取，減少衝突機率。</li>
+        <li><strong>保護歷史:</strong> 公共分支避免重寫歷史（用 revert 取代 reset）。</li>
+      </ul>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>常見問題 FAQ</h2>
+      <details>
+        <summary>push 提示需設定上游怎麼辦？</summary>
+        <p>第一次推送用 <code>git push -u origin 你的分支</code>，之後可直接 <code>git push</code>。</p>
+      </details>
+      <details>
+        <summary>pull 和 fetch 差在哪？</summary>
+        <p><code>pull</code> 會抓取並合併；<code>fetch</code> 只抓資料，之後由你決定 <code>merge</code> 或 <code>rebase</code>。</p>
+      </details>
+      <details>
+        <summary>合併衝突如何處理？</summary>
+        <p>開啟衝突檔案，選擇保留內容後存檔 → <code>git add</code> → <code>git commit</code> 完成合併。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with 💖 for learners | Git Cozy</p>
+  </footer>
+
+  <script>
+    // 複製按鈕
+    document.querySelectorAll('.card .copy').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const code = btn.previousElementSibling.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = '已複製 ✔';
+          setTimeout(() => btn.textContent = '複製', 1200);
+        });
+      });
+    });
+
+    // 下載 zip（動態打包兩個檔案）
+    // 若瀏覽器有支援 Blob，即可下載單一 zip 內含 index.html 和 styles.css 的占位內容
+    document.getElementById('downloadZipBtn').addEventListener('click', () => {
+      const files = {
+        "index.html": document.documentElement.outerHTML,
+        "styles.css": document.querySelector('link[rel=stylesheet]').href ? "請同資料夾保存 styles.css 內容（見下方）" : ""
+      };
+      const content = JSON.stringify(files, null, 2);
+      const blob = new Blob([content], { type: 'application/zip' }); // 模擬，實際為 JSON
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cute-git-web.zip';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      alert('已下載（示意 zip，請同時手動保存下方 CSS）');
+    });
+  </script>
+</body>
+</html>
